@@ -1,0 +1,11 @@
+{
+ "name":"dsh-zhiwei",
+ "version":"0.1.0",
+ "description":"知未 · 人文社科研究工具指南。在侧栏打开星芽小知，或在对话里查找工具与操作步骤。",
+ "type":"module",
+ "main":"./index.js",
+ "exports":{".":"./index.js","./client":"./client.js","./package.json":"./package.json"},
+ "license":"MIT",
+ "scripts":{"test":"node --test","build":"node build.js"},
+ "dsh":{"bundle":{"patch":"./cordis.patch.yml"},"client":{"platform":"web","inject":["@deepseek-ai/dsh-client-ui-slots","@deepseek-ai/dsh-client-ui-sidebar"]}}
+}
