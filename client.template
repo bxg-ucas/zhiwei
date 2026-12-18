@@ -1,0 +1,30 @@
+// Entry for DeepSeek Harness. The build inserts the self-contained site here.
+window.__ModuleLoader__.load({
+  id:"dsh-zhiwei",
+  factory:require=>{
+    const R=require("react"), h=R.createElement;
+    const content=__STATIC_HTML__;
+    function Zhiwei(){
+      const ref=R.useRef(null), [mounted,mount]=R.useState(false)
+      return h(R.Fragment,null,
+        h("button",{
+          title:"知未 · 科研工具指南","aria-label":"打开知未",type:"button",
+          style:{background:"#efeaff",border:0,borderRadius:10,color:"#6740b9",fontSize:13,fontWeight:600,padding:"6px 9px",cursor:"pointer",whiteSpace:"nowrap"},
+          onClick:()=>{mount(true);ref.current.showModal()}
+        },"知未"),
+        h("dialog",{ref,"aria-label":"知未 · 发现广场",
+          style:{padding:0,margin:"auto",border:0,width:"min(1300px,95vw)",height:"91vh",background:"#faf9fe",borderRadius:20,boxShadow:"0 0 0 100vmax #20133066",overflow:"hidden"},
+          onClose:()=>mount(false)},
+          h("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"0 18px",height:40,fontSize:13,color:"#655083"}},
+            "知未  ·  在对话里也可以说「调用 zhiwei，帮我找工具」",
+            h("button",{type:"button",style:{cursor:"pointer",padding:5},onClick:()=>ref.current.close()},"关闭 ×")),
+          mounted?h("iframe",{title:"知未工具广场",style:{display:"block",border:"none",width:"100%",height:"calc(100% - 40px)"},srcDoc:content}):null))
+    }
+    return {inject:["slots"],apply(ctx){
+      ctx.slots.inject("sidebar.footer.action",()=>ctx.slots.register({
+        name:"sidebar.footer.action",id:"zhiwei",order:100,label:"知未"
+      },Zhiwei))
+    }}
+  },
+  meta:()=>({stylesheets:{}})
+})
